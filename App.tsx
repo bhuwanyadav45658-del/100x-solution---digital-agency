@@ -5,14 +5,14 @@ import { SectionWrapper } from './components/ui/SectionWrapper';
 import { ProjectModal } from './components/ui/ProjectModal';
 import { ContactModal } from './components/ui/ContactModal';
 import { Navbar } from './components/Navbar';
-import { CheckCircle, ArrowRight, Code, Zap, Smartphone, ShoppingCart, Globe, Layers, BarChart, Database, Rocket } from 'lucide-react';
+import { CheckCircle, ArrowRight, Code, Zap, Smartphone, ShoppingCart, Globe, Layers, BarChart, Database, Rocket, Instagram } from 'lucide-react';
 import { AnimatePresence } from 'framer-motion';
 import { DemoProject } from './types';
 
 const PROJECTS: DemoProject[] = [
   {
     id: 1,
-    title: "Nebula Analytics Dashboard",
+    title: "searchiva.100xsolution.live",
     category: "SaaS Platform",
     description: "A high-density data visualization platform for fintech startups using React and D3. Features real-time websocket updates, customizable widgets, and dark mode optimizations.",
     image: "https://picsum.photos/600/400?random=1",
@@ -20,9 +20,9 @@ const PROJECTS: DemoProject[] = [
   },
   {
     id: 2,
-    title: "Lumina Fashion Store",
-    category: "eCommerce PWA",
-    description: "Headless Shopify implementation with Next.js delivering sub-second page loads. Includes offline shopping cart capabilities, push notifications for flash sales, and 3D product previews.",
+    title: "API Visualizer",
+    category: "Developer Tool",
+    description: "A powerful API testing and visualization tool. Send requests, view responses in multiple formats, and generate documentation automatically.",
     image: "https://picsum.photos/600/400?random=2",
     accentColor: "purple"
   },
@@ -76,7 +76,13 @@ const App: React.FC = () => {
           <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-cyan-900/20 rounded-full blur-[100px]" />
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 md:px-8 w-full relative z-10 grid md:grid-cols-2 gap-12 items-center">
+        {/* Full Screen 3D Scene */}
+        <div className="absolute inset-0 w-full h-full">
+          <HeroScene />
+        </div>
+
+        {/* Content Overlay */}
+        <div className="max-w-7xl mx-auto px-4 md:px-8 w-full relative z-10">
           <div className="space-y-6">
             <div className="inline-block px-3 py-1 border border-cyan-500/30 rounded-full bg-cyan-950/30 backdrop-blur-sm">
                 <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">Digital Innovation Lab</span>
@@ -104,10 +110,6 @@ const App: React.FC = () => {
                 View Our Work
               </button>
             </div>
-          </div>
-          {/* 3D Scene Container */}
-          <div className="h-[400px] md:h-[600px] w-full relative">
-             <HeroScene />
           </div>
         </div>
       </section>
@@ -177,7 +179,7 @@ const App: React.FC = () => {
       {/* 4. LIVE DEMO SECTION */}
       <SectionWrapper id="portfolio" className="bg-slate-900/50 rounded-3xl my-20">
          <div className="text-center mb-16 pt-10">
-           <h2 className="text-4xl md:text-5xl font-bold mb-4">See Our Digital Experiences</h2>
+           <h2 className="text-4xl md:text-5xl font-bold mb-4">See Our Digital Tools</h2>
            <p className="text-slate-400">Explore recent projects that define the future of the web.</p>
          </div>
 
@@ -314,9 +316,10 @@ const App: React.FC = () => {
                </a>
             </div>
             <div className="flex space-x-6 text-slate-400">
-               <a href="#" className="hover:text-white transition">Twitter</a>
-               <a href="#" className="hover:text-white transition">LinkedIn</a>
-               <a href="#" className="hover:text-white transition">GitHub</a>
+               <a href="https://instagram.com/100xsolution.live" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-600/20 to-pink-600/20 border border-purple-500/30 hover:border-purple-500/60 hover:from-purple-600/40 hover:to-pink-600/40 transition-all duration-300 hover:scale-105">
+               <Instagram className="w-5 h-5 text-pink-400 group-hover:text-pink-300 transition-colors" />
+               <span className="font-medium group-hover:text-white transition-colors">@100xsolution.live</span>
+            </a>
             </div>
             <div className="text-slate-500 text-sm">
                &copy; {new Date().getFullYear()} 100x Solution. All rights reserved.
