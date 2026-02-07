@@ -12,27 +12,39 @@ import { DemoProject } from './types';
 const PROJECTS: DemoProject[] = [
   {
     id: 1,
-    title: "searchiva.100xsolution.live",
+    title: "Searchiva",
     category: "SaaS Platform",
     description: "A high-density data visualization platform for fintech startups using React and D3. Features real-time websocket updates, customizable widgets, and dark mode optimizations.",
     image: "https://picsum.photos/600/400?random=1",
-    accentColor: "cyan"
+    accentColor: "cyan",
+    url: "https://searchiva.100xsolutions.live/"
   },
   {
     id: 2,
-    title: "API Visualizer",
+    title: "Calculator",
     category: "Developer Tool",
-    description: "A powerful API testing and visualization tool. Send requests, view responses in multiple formats, and generate documentation automatically.",
+    description: "A powerful calculator and mathematical computation tool. Perform complex calculations with ease and precision.",
     image: "https://picsum.photos/600/400?random=2",
-    accentColor: "purple"
+    accentColor: "purple",
+    url: "https://calculator.100xsolutions.live/"
   },
   {
     id: 3,
-    title: "Apex Architecture",
+    title: "Know Your Law India",
     category: "Corporate Website",
-    description: "Award-winning design featuring WebGL interactions and smooth scroll animations (GSAP). Built with performance in mind to showcase high-res architectural renders without lag.",
+    description: "Legal information platform providing easy access to Indian laws and regulations. Built for accessibility and clarity.",
     image: "https://picsum.photos/600/400?random=3",
-    accentColor: "pink"
+    accentColor: "pink",
+    url: "https://know-your-law-india.100xsolutions.live/"
+  },
+  {
+    id: 4,
+    title: "Tools Hub",
+    category: "Developer Tool",
+    description: "A comprehensive collection of developer tools and utilities. Everything you need for development in one place.",
+    image: "https://picsum.photos/600/400?random=4",
+    accentColor: "cyan",
+    url: "https://100xsolutions.live/tools"
   }
 ];
 
@@ -176,11 +188,11 @@ const App: React.FC = () => {
         </div>
       </SectionWrapper>
 
-      {/* 4. LIVE DEMO SECTION */}
+      {/* 4. DIGITAL TOOLS SECTION */}
       <SectionWrapper id="portfolio" className="bg-slate-900/50 rounded-3xl my-20">
          <div className="text-center mb-16 pt-10">
            <h2 className="text-4xl md:text-5xl font-bold mb-4">See Our Digital Tools</h2>
-           <p className="text-slate-400">Explore recent projects that define the future of the web.</p>
+           <p className="text-slate-400">Explore our live projects and tools.</p>
          </div>
 
          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 pb-10">
@@ -195,8 +207,14 @@ const App: React.FC = () => {
                                     'text-pink-400';
 
              return (
-               <div key={project.id} className={`group relative overflow-hidden rounded-xl bg-slate-800 border border-white/5 ${borderColorClass} transition-all duration-300 flex flex-col`}>
-                  <div className="h-48 overflow-hidden bg-slate-700 relative cursor-pointer" onClick={() => handleOpenProject(project)}>
+               <a 
+                 key={project.id} 
+                 href={project.url} 
+                 target="_blank" 
+                 rel="noopener noreferrer"
+                 className={`group relative overflow-hidden rounded-xl bg-slate-800 border border-white/5 ${borderColorClass} transition-all duration-300 flex flex-col hover:-translate-y-2 hover:shadow-xl`}
+               >
+                  <div className="h-48 overflow-hidden bg-slate-700 relative">
                      <img 
                        src={project.image} 
                        alt={project.title} 
@@ -209,15 +227,12 @@ const App: React.FC = () => {
                      <h3 className="text-xl font-bold mb-2 group-hover:text-white transition-colors">{project.title}</h3>
                      <p className="text-slate-400 text-sm mb-4 line-clamp-2 flex-grow">{project.description}</p>
                      <div className="flex gap-3 mt-auto">
-                       <button 
-                        onClick={() => handleOpenProject(project)}
-                        className={`text-sm font-semibold text-white flex items-center hover:${textColorClass} transition`}
-                       >
-                         Live Demo <ArrowRight className="w-3 h-3 ml-1" />
-                       </button>
+                       <span className={`text-sm font-semibold text-white flex items-center hover:${textColorClass} transition`}>
+                         Try Now <ArrowRight className="w-3 h-3 ml-1" />
+                       </span>
                      </div>
                   </div>
-               </div>
+               </a>
              );
            })}
          </div>

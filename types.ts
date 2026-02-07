@@ -14,6 +14,7 @@ export interface DemoProject {
   description: string;
   image: string;
   accentColor: 'cyan' | 'purple' | 'pink';
+  url: string;
 }
 
 export interface WrapperProps {
