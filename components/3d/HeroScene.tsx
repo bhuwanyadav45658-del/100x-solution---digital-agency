@@ -60,7 +60,7 @@ const HeroObject = () => {
 
 export const HeroScene: React.FC = () => {
   return (
-    <div className="absolute top-0 right-0 w-full h-full md:w-1/2 z-0 md:z-10 pointer-events-none md:pointer-events-auto opacity-50 md:opacity-100">
+    <div className="absolute inset-0 w-full h-full z-0 pointer-events-auto">
       <Canvas camera={{ position: [0, 0, 6], fov: 45 }}>
         <ambientLight intensity={0.5} />
         <pointLight position={[10, 10, 10]} intensity={1} color="#06b6d4" />

@@ -81,16 +81,16 @@ const App: React.FC = () => {
       </AnimatePresence>
 
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-screen flex items-center overflow-hidden pt-20">
-        {/* Background Gradients */}
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-          <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-purple-900/30 rounded-full blur-[100px]" />
-          <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-cyan-900/20 rounded-full blur-[100px]" />
+      <section className="relative h-screen flex items-center overflow-hidden">
+        {/* Full Screen 3D Scene Background */}
+        <div className="absolute inset-0 w-full h-full z-0">
+          <HeroScene />
         </div>
 
-        {/* Full Screen 3D Scene */}
-        <div className="absolute inset-0 w-full h-full">
-          <HeroScene />
+        {/* Background Gradients Overlay */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+          <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-purple-900/30 rounded-full blur-[100px]" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-cyan-900/20 rounded-full blur-[100px]" />
         </div>
 
         {/* Content Overlay */}
