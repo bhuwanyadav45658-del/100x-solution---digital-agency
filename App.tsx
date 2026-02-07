@@ -15,7 +15,7 @@ const PROJECTS: DemoProject[] = [
     title: "Searchiva",
     category: "SaaS Platform",
     description: "A high-density data visualization platform for fintech startups using React and D3. Features real-time websocket updates, customizable widgets, and dark mode optimizations.",
-    image: "https://picsum.photos/600/400?random=1",
+    image: "https://searchiva.100xsolutions.live/",
     accentColor: "cyan",
     url: "https://searchiva.100xsolutions.live/"
   },
@@ -24,7 +24,7 @@ const PROJECTS: DemoProject[] = [
     title: "Calculator",
     category: "Developer Tool",
     description: "A powerful calculator and mathematical computation tool. Perform complex calculations with ease and precision.",
-    image: "https://picsum.photos/600/400?random=2",
+    image: "https://calculator.100xsolutions.live/",
     accentColor: "purple",
     url: "https://calculator.100xsolutions.live/"
   },
@@ -33,7 +33,7 @@ const PROJECTS: DemoProject[] = [
     title: "Know Your Law India",
     category: "Corporate Website",
     description: "Legal information platform providing easy access to Indian laws and regulations. Built for accessibility and clarity.",
-    image: "https://picsum.photos/600/400?random=3",
+    image: "https://know-your-law-india.100xsolutions.live/",
     accentColor: "pink",
     url: "https://know-your-law-india.100xsolutions.live/"
   },
@@ -42,7 +42,7 @@ const PROJECTS: DemoProject[] = [
     title: "Tools Hub",
     category: "Developer Tool",
     description: "A comprehensive collection of developer tools and utilities. Everything you need for development in one place.",
-    image: "https://picsum.photos/600/400?random=4",
+    image: "https://100xsolutions.live/tools",
     accentColor: "cyan",
     url: "https://100xsolutions.live/tools"
   }
@@ -205,6 +205,10 @@ const App: React.FC = () => {
              const textColorClass = project.accentColor === 'cyan' ? 'text-cyan-400' : 
                                     project.accentColor === 'purple' ? 'text-purple-400' : 
                                     'text-pink-400';
+             
+             const gradientClass = project.accentColor === 'cyan' ? 'from-cyan-600/20 to-blue-600/20' : 
+                                   project.accentColor === 'purple' ? 'from-purple-600/20 to-pink-600/20' : 
+                                   'from-pink-600/20 to-rose-600/20';
 
              return (
                <a 
@@ -214,13 +218,13 @@ const App: React.FC = () => {
                  rel="noopener noreferrer"
                  className={`group relative overflow-hidden rounded-xl bg-slate-800 border border-white/5 ${borderColorClass} transition-all duration-300 flex flex-col hover:-translate-y-2 hover:shadow-xl`}
                >
-                  <div className="h-48 overflow-hidden bg-slate-700 relative">
-                     <img 
-                       src={project.image} 
-                       alt={project.title} 
-                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100" 
-                     />
-                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent" />
+                  <div className={`h-48 overflow-hidden bg-gradient-to-br ${gradientClass} relative flex items-center justify-center`}>
+                     <div className="text-center p-4">
+                        <Globe className={`w-16 h-16 mx-auto mb-2 ${textColorClass}`} />
+                        <div className={`text-sm font-mono text-slate-400 bg-slate-900/50 rounded px-2 py-1 backdrop-blur`}>
+                           {project.url.replace('https://', '').replace('/', '')}
+                        </div>
+                     </div>
                   </div>
                   <div className="p-6 relative flex flex-col flex-grow">
                      <div className={`text-xs ${textColorClass} font-bold uppercase tracking-wider mb-2`}>{project.category}</div>
